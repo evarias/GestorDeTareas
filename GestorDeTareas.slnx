@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BL/BL.csproj" Id="1343ecf6-a2ad-4926-a41c-3ddb289658c8" />
+  <Project Path="DL/DL.csproj" Id="d289addf-ebb6-4ab0-852a-b64e9c85246b" />
+  <Project Path="ML/ML.csproj" Id="68b80ca4-ce0a-410a-a4f7-36d8f1039ae0" />
+  <Project Path="PL_MVC/PL_MVC.csproj" Id="64f63dfb-f084-4fd2-9fec-2f13a7c8a84a" />
+</Solution>

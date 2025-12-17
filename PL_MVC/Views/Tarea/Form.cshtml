@@ -1,0 +1,57 @@
+﻿@model ML.Tarea
+@{
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Form", "Tarea", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+{
+    <div>
+        <div class="text">
+            <h2>Nueva Tarea :)</h2>
+        </div>
+    </div>
+
+    <div class="row">
+
+
+        <div class="col-md-6">
+
+            @Html.HiddenFor(model => model.IdTarea)
+
+
+            @Html.LabelFor(model => model.Nombre, new { @class = "text" })
+            @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", @id = "txtNombre" })
+
+            @Html.LabelFor(model => model.Descripcion, new { @class = "text" })
+            @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control mb-2" })
+
+            @Html.LabelFor(model => model.Prioridad, new { @class = "form-label" })
+            @Html.DropDownListFor(model => model.Prioridad.IdPrioridad, new SelectList(Model.Prioridad.Prioridades, "IdPrioridad", "PrioridadDescripcion", Model.IdTarea), "Selecciona una opcion", new { @class = "form-control dropdown-estilo" })
+
+            <div class="col-md-6">
+                <input class="btn btn-success mt-5" style="padding: 10px 80px;" type="submit" value="GuardarTarea" name="Action" />
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            @Html.LabelFor(model => model.Estado, new { @class = "form-label" })
+            @Html.DropDownListFor(model => model.Estado.IdEstado, new SelectList(Model.Estado.Estados, "IdEstado", "EstadoDescripcion", Model.IdTarea), "Selecciona una opcion", new { @class = "form-control dropdown-estilo" })
+
+            @Html.LabelFor(model => model.FechaLimite, new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.FechaLimite, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+
+            @Html.LabelFor(model => model.PorcentajeProgreso, new { @class = "text" })
+            @Html.TextBoxFor(model => model.PorcentajeProgreso, new { @class = "form-control mb-2" })
+
+
+
+            <div class="col-md-6">
+                @Html.ActionLink("Regresar", "GetAll", "Tarea", new { @class = "btn btn-danger mt-5", @style = "padding: 10px 80px;" })
+            </div>
+        </div>
+    </div>
+
+}

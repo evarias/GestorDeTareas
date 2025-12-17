@@ -1,0 +1,231 @@
+﻿@model ML.Tarea
+@{
+    ViewBag.Title = "GetAll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    summary {
+        display: list-item;
+        cursor: pointer;
+        background-color: gainsboro;
+        border-radius: 20px;
+    }
+</style>
+
+<div>
+    @{
+        int totalTareas = Model.Tareas.Count;
+        int tareasCompletadas = 0;
+
+        foreach (var item in Model.Tareas)
+        {
+            var t = (ML.Tarea)item;
+
+            if (t.Estado.IdEstado == 3)
+            {
+                tareasCompletadas++;
+            }
+        }
+        double porcentaje = 0;
+
+        if (totalTareas > 0)
+        {
+            porcentaje = (double)tareasCompletadas * 100 / totalTareas;
+        }
+    }
+
+
+    @{
+        var progressValue = porcentaje;
+        var widthStyle = $"width: {progressValue}%";
+    }
+    <h1> Progreso Total:</h1>
+    @if (progressValue < 1)
+    {
+        <h6 style="color: red">Sin progreso</h6>
+
+    }
+    else
+    {
+        <div class="progress" style="margin-bottom:10px">
+            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="@widthStyle" aria-valuenow="@progressValue" aria-valuemin="0" aria-valuemax="100">
+
+                @progressValue%
+            </div>
+        </div>
+    }
+   
+
+        @using (Html.BeginForm("GetAll", "Tarea", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+        {
+            <details>
+                <summary style="padding: 5px;"> Buscar <i style="padding-inline: 5px; margin-left: 5px;" class="bi bi-search"></i> </summary>
+                <div class="card" style=" margin-top: 10px">
+                    <div class="card-header">
+                        <h3>Busqueda</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="content">
+
+                            <div class="row row-cols-lg-4">
+
+                                <div class="col">
+                                    @Html.LabelFor(model => model.Estado, new { @class = "form-label" })
+                                    @Html.DropDownListFor(model => model.Estado.IdEstado, new SelectList(Model.Estado.Estados, "IdEstado", "EstadoDescripcion", Model.IdTarea), "Selecciona una opcion", new { @class = "form-control dropdown-estilo" })
+                                </div>
+
+
+                                <div class="col">
+                                    @Html.LabelFor(model => model.Prioridad, new { @class = "form-label" })
+                                    @Html.DropDownListFor(model => model.Prioridad.IdPrioridad, new SelectList(Model.Prioridad.Prioridades, "IdPrioridad", "PrioridadDescripcion", Model.IdTarea), "Selecciona una opcion", new { @class = "form-control dropdown-estilo" })
+                                </div>
+
+                                <div class="col" style=" margin-top: 10px; display: flex; align-content: center; justify-content: center;">
+                                    <button type="submit" class="btn btn-outline-dark">Buscar </button>
+                                </div>
+
+                                <div class="col" style=" margin-top: 10px; display: flex; align-content: center; justify-content: center;">
+                                    <a href="@Url.Action("GetAll", "Tarea")" class="btn btn-danger">
+                                        <i class="bi bi-arrow-left-circle"></i> Cancelar
+                                    </a>
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </details>
+        }
+
+
+</div>
+<div class="container">
+
+    <div class="row">
+        <div class="up">
+            <h2>Tareas</h2>
+            <a href="@Url.Action("Form", "Tarea")" class="btn btn-success">
+                Agregar <i class="bi bi-person-fill-add"></i>
+            </a>
+        </div>
+
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+            @if (Model.Tareas != null)
+            {
+                <table class="table table-striped table-borderless table-hover" style="background-color: #ffffff59; backdrop-filter: blur(4px); --bs-table-hover-bg: rgba(102, 19, 119, 0.21); ">
+                    <thead style="background-color: black">
+                        <tr style="color: aliceblue">
+                            <th>Editar</th>
+                            <th>Nombre</th>
+                            <th>Descripcion</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>FechaLimite</th>
+                            <th>PorcentajeProgreso</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (ML.Tarea tarea in Model.Tareas)
+                        {
+
+<tr>
+                                <td>
+                                    @if (tarea.Estado.IdEstado == 1 || tarea.Estado.IdEstado == 2)
+                                    {
+                                        <a href="@Url.Action("Form", "Tarea" , new { IdTarea = tarea.IdTarea } )" class="btn btn-warning">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <div class="btn btn-success">
+                                            <i class="bi bi-clipboard-check-fill"></i>
+                                        </div>
+
+                                    }
+                                </td>
+                                <td>@tarea.Nombre</td>
+                                <td>@tarea.Descripcion</td>
+
+                                @if (tarea.Prioridad.IdPrioridad == 1)
+                                {
+
+                                    <td style="background-color: red">@tarea.Prioridad.PrioridadDescripcion</td>
+                                }
+                                else if (tarea.Prioridad.IdPrioridad == 2)
+                                {
+                                    <td style="background-color:gold">@tarea.Prioridad.PrioridadDescripcion</td>
+                                }
+                                else
+                                {
+                                    <td style="background-color:chartreuse">@tarea.Prioridad.PrioridadDescripcion</td>
+                                }
+
+
+                                <td>@tarea.Estado.EstadoDescripcion</td>
+                                <td>@tarea.FechaLimite</td>
+
+                                <td>
+                                    @{
+
+                                        var wStyle = $"width: {tarea.PorcentajeProgreso}%";
+
+
+                                    }
+
+                                    @if (tarea.PorcentajeProgreso > 0)
+                                    {
+                                        <div class="progress">
+                                            <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" role="progressbar" style="@wStyle" aria-valuenow="@tarea.PorcentajeProgreso" aria-valuemin="0" aria-valuemax="100">
+                                                @tarea.PorcentajeProgreso %
+                                            </div>
+                                        </div>
+
+                                    }
+                                    else
+                                    {
+                                        <h6>Sin Progreso</h6>
+                                    }
+
+
+                                </td>
+
+
+
+                                <td>
+                                    <a href="@Url.Action("Delete", "Tarea", new { IdTarea = tarea.IdTarea})"
+                                       class="btn btn-danger btn-sm" title="Eliminar">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            }
+            else
+            {
+                <h3>No hay registros</h3>
+            }
+
+        </div>
+    </div>
+
+</div>
+

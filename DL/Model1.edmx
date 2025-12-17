@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="GestorDeTareasModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Estado">
+          <Key>
+            <PropertyRef Name="IdEstado" />
+          </Key>
+          <Property Name="IdEstado" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Prioridad">
+          <Key>
+            <PropertyRef Name="IdPrioridad" />
+          </Key>
+          <Property Name="IdPrioridad" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tarea">
+          <Key>
+            <PropertyRef Name="IdTarea" />
+          </Key>
+          <Property Name="IdTarea" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="250" />
+          <Property Name="IdPrioridad" Type="int" />
+          <Property Name="IdEstado" Type="int" />
+          <Property Name="FechaLimite" Type="date" Nullable="false" />
+          <Property Name="PorcentajeProgreso" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'GestorDeTareas.dbo.TareaGetAllView' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="TareaGetAllView">
+          <Key>
+            <PropertyRef Name="IdTarea" />
+            <PropertyRef Name="Nombre" />
+            <PropertyRef Name="PorcentajeProgreso" />
+          </Key>
+          <Property Name="IdTarea" Type="int" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="250" />
+          <Property Name="IdPrioridad" Type="int" />
+          <Property Name="PrioridadDescripcion" Type="nvarchar" MaxLength="20" />
+          <Property Name="IdEstado" Type="int" />
+          <Property Name="EstadoDescripcion" Type="nvarchar" MaxLength="20" />
+          <Property Name="FechaLimite" Type="varchar" MaxLength="30" />
+          <Property Name="PorcentajeProgreso" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Tarea__IdEstado__1BFD2C07">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="0..1" />
+          <End Role="Tarea" Type="Self.Tarea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="IdEstado" />
+            </Principal>
+            <Dependent Role="Tarea">
+              <PropertyRef Name="IdEstado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Tarea__IdPriorid__1B0907CE">
+          <End Role="Prioridad" Type="Self.Prioridad" Multiplicity="0..1" />
+          <End Role="Tarea" Type="Self.Tarea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Prioridad">
+              <PropertyRef Name="IdPrioridad" />
+            </Principal>
+            <Dependent Role="Tarea">
+              <PropertyRef Name="IdPrioridad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="EliminarAcentos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="nvarchar(max)">
+          <Parameter Name="Texto" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="TareaAdd" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="Descripcion" Type="nvarchar" Mode="In" />
+          <Parameter Name="IdPrioridad" Type="int" Mode="In" />
+          <Parameter Name="IdEstado" Type="int" Mode="In" />
+          <Parameter Name="FechaLimite" Type="date" Mode="In" />
+          <Parameter Name="PorcentajeProgreso" Type="int" Mode="In" />
+        </Function>
+        <Function Name="TareaGetAll" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="TareaGetAllVIewSql" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdPrioridad" Type="int" Mode="In" />
+          <Parameter Name="IdEstado" Type="int" Mode="In" />
+        </Function>
+        <Function Name="TareaGetAllVIewSqlSP" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Descripcion" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="GestorDeTareasModelStoreContainer">
+          <EntitySet Name="Estado" EntityType="Self.Estado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Prioridad" EntityType="Self.Prioridad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tarea" EntityType="Self.Tarea" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TareaGetAllView" EntityType="Self.TareaGetAllView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TareaGetAllView].[IdTarea] AS [IdTarea], 
+    [TareaGetAllView].[Nombre] AS [Nombre], 
+    [TareaGetAllView].[Descripcion] AS [Descripcion], 
+    [TareaGetAllView].[IdPrioridad] AS [IdPrioridad], 
+    [TareaGetAllView].[PrioridadDescripcion] AS [PrioridadDescripcion], 
+    [TareaGetAllView].[IdEstado] AS [IdEstado], 
+    [TareaGetAllView].[EstadoDescripcion] AS [EstadoDescripcion], 
+    [TareaGetAllView].[FechaLimite] AS [FechaLimite], 
+    [TareaGetAllView].[PorcentajeProgreso] AS [PorcentajeProgreso]
+    FROM [dbo].[TareaGetAllView] AS [TareaGetAllView]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__Tarea__IdEstado__1BFD2C07" Association="Self.FK__Tarea__IdEstado__1BFD2C07">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Tarea" EntitySet="Tarea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Tarea__IdPriorid__1B0907CE" Association="Self.FK__Tarea__IdPriorid__1B0907CE">
+            <End Role="Prioridad" EntitySet="Prioridad" />
+            <End Role="Tarea" EntitySet="Tarea" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GestorDeTareasModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Estado">
+          <Key>
+            <PropertyRef Name="IdEstado" />
+          </Key>
+          <Property Name="IdEstado" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Descripcion" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tareas" Relationship="Self.FK__Tarea__IdEstado__1BFD2C07" FromRole="Estado" ToRole="Tarea" />
+        </EntityType>
+        <EntityType Name="Prioridad">
+          <Key>
+            <PropertyRef Name="IdPrioridad" />
+          </Key>
+          <Property Name="IdPrioridad" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Descripcion" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tareas" Relationship="Self.FK__Tarea__IdPriorid__1B0907CE" FromRole="Prioridad" ToRole="Tarea" />
+        </EntityType>
+        <EntityType Name="Tarea">
+          <Key>
+            <PropertyRef Name="IdTarea" />
+          </Key>
+          <Property Name="IdTarea" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IdPrioridad" Type="Int32" />
+          <Property Name="IdEstado" Type="Int32" />
+          <Property Name="FechaLimite" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="PorcentajeProgreso" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Estado" Relationship="Self.FK__Tarea__IdEstado__1BFD2C07" FromRole="Tarea" ToRole="Estado" />
+          <NavigationProperty Name="Prioridad" Relationship="Self.FK__Tarea__IdPriorid__1B0907CE" FromRole="Tarea" ToRole="Prioridad" />
+        </EntityType>
+        <EntityType Name="TareaGetAllView">
+          <Key>
+            <PropertyRef Name="IdTarea" />
+            <PropertyRef Name="Nombre" />
+            <PropertyRef Name="PorcentajeProgreso" />
+          </Key>
+          <Property Name="IdTarea" Type="Int32" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IdPrioridad" Type="Int32" />
+          <Property Name="PrioridadDescripcion" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IdEstado" Type="Int32" />
+          <Property Name="EstadoDescripcion" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FechaLimite" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="PorcentajeProgreso" Type="Int32" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Tarea__IdEstado__1BFD2C07">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="0..1" />
+          <End Role="Tarea" Type="Self.Tarea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="IdEstado" />
+            </Principal>
+            <Dependent Role="Tarea">
+              <PropertyRef Name="IdEstado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Tarea__IdPriorid__1B0907CE">
+          <End Role="Prioridad" Type="Self.Prioridad" Multiplicity="0..1" />
+          <End Role="Tarea" Type="Self.Tarea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Prioridad">
+              <PropertyRef Name="IdPrioridad" />
+            </Principal>
+            <Dependent Role="Tarea">
+              <PropertyRef Name="IdPrioridad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GestorDeTareasEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Estadoes" EntityType="Self.Estado" />
+          <EntitySet Name="Prioridads" EntityType="Self.Prioridad" />
+          <EntitySet Name="Tareas" EntityType="Self.Tarea" />
+          <EntitySet Name="TareaGetAllViews" EntityType="Self.TareaGetAllView" />
+          <AssociationSet Name="FK__Tarea__IdEstado__1BFD2C07" Association="Self.FK__Tarea__IdEstado__1BFD2C07">
+            <End Role="Estado" EntitySet="Estadoes" />
+            <End Role="Tarea" EntitySet="Tareas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Tarea__IdPriorid__1B0907CE" Association="Self.FK__Tarea__IdPriorid__1B0907CE">
+            <End Role="Prioridad" EntitySet="Prioridads" />
+            <End Role="Tarea" EntitySet="Tareas" />
+          </AssociationSet>
+          <FunctionImport Name="TareaAdd">
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+            <Parameter Name="IdPrioridad" Mode="In" Type="Int32" />
+            <Parameter Name="IdEstado" Mode="In" Type="Int32" />
+            <Parameter Name="FechaLimite" Mode="In" Type="DateTime" />
+            <Parameter Name="PorcentajeProgreso" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="TareaGetAll" ReturnType="Collection(GestorDeTareasModel.TareaGetAll_Result)" />
+          <FunctionImport Name="TareaGetAllVIewSql" ReturnType="Collection(GestorDeTareasModel.TareaGetAllVIewSql_Result)">
+            <Parameter Name="IdPrioridad" Mode="In" Type="Int32" />
+            <Parameter Name="IdEstado" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="TareaGetAllVIewSqlSP" ReturnType="Collection(GestorDeTareasModel.TareaGetAllVIewSqlSP_Result)">
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="TareaGetAll_Result">
+          <Property Type="Int32" Name="IdTarea" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="IdPrioridad" Nullable="true" />
+          <Property Type="String" Name="PrioridadDescripcion" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="IdEstado" Nullable="true" />
+          <Property Type="String" Name="EstadoDescripcion" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="FechaLimite" Nullable="false" />
+          <Property Type="Int32" Name="PorcentajeProgreso" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="TareaGetAllVIewSql_Result">
+          <Property Type="Int32" Name="IdTarea" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="IdPrioridad" Nullable="true" />
+          <Property Type="String" Name="PrioridadDescripcion" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="IdEstado" Nullable="true" />
+          <Property Type="String" Name="EstadoDescripcion" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="FechaLimite" Nullable="true" MaxLength="30" />
+          <Property Type="Int32" Name="PorcentajeProgreso" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="TareaGetAllVIewSqlSP_Result">
+          <Property Type="Int32" Name="IdTarea" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="IdPrioridad" Nullable="true" />
+          <Property Type="String" Name="PrioridadDescripcion" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="IdEstado" Nullable="true" />
+          <Property Type="String" Name="EstadoDescripcion" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="FechaLimite" Nullable="true" MaxLength="30" />
+          <Property Type="Int32" Name="PorcentajeProgreso" Nullable="false" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GestorDeTareasModelStoreContainer" CdmEntityContainer="GestorDeTareasEntities">
+          <EntitySetMapping Name="Estadoes">
+            <EntityTypeMapping TypeName="GestorDeTareasModel.Estado">
+              <MappingFragment StoreEntitySet="Estado">
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Prioridads">
+            <EntityTypeMapping TypeName="GestorDeTareasModel.Prioridad">
+              <MappingFragment StoreEntitySet="Prioridad">
+                <ScalarProperty Name="IdPrioridad" ColumnName="IdPrioridad" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tareas">
+            <EntityTypeMapping TypeName="GestorDeTareasModel.Tarea">
+              <MappingFragment StoreEntitySet="Tarea">
+                <ScalarProperty Name="IdTarea" ColumnName="IdTarea" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdPrioridad" ColumnName="IdPrioridad" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+                <ScalarProperty Name="FechaLimite" ColumnName="FechaLimite" />
+                <ScalarProperty Name="PorcentajeProgreso" ColumnName="PorcentajeProgreso" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TareaGetAllViews">
+            <EntityTypeMapping TypeName="GestorDeTareasModel.TareaGetAllView">
+              <MappingFragment StoreEntitySet="TareaGetAllView">
+                <ScalarProperty Name="IdTarea" ColumnName="IdTarea" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdPrioridad" ColumnName="IdPrioridad" />
+                <ScalarProperty Name="PrioridadDescripcion" ColumnName="PrioridadDescripcion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+                <ScalarProperty Name="EstadoDescripcion" ColumnName="EstadoDescripcion" />
+                <ScalarProperty Name="FechaLimite" ColumnName="FechaLimite" />
+                <ScalarProperty Name="PorcentajeProgreso" ColumnName="PorcentajeProgreso" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="TareaAdd" FunctionName="GestorDeTareasModel.Store.TareaAdd" />
+          <FunctionImportMapping FunctionImportName="TareaGetAll" FunctionName="GestorDeTareasModel.Store.TareaGetAll">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestorDeTareasModel.TareaGetAll_Result">
+                <ScalarProperty Name="IdTarea" ColumnName="IdTarea" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdPrioridad" ColumnName="IdPrioridad" />
+                <ScalarProperty Name="PrioridadDescripcion" ColumnName="PrioridadDescripcion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+                <ScalarProperty Name="EstadoDescripcion" ColumnName="EstadoDescripcion" />
+                <ScalarProperty Name="FechaLimite" ColumnName="FechaLimite" />
+                <ScalarProperty Name="PorcentajeProgreso" ColumnName="PorcentajeProgreso" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="TareaGetAllVIewSql" FunctionName="GestorDeTareasModel.Store.TareaGetAllVIewSql">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestorDeTareasModel.TareaGetAllVIewSql_Result">
+                <ScalarProperty Name="IdTarea" ColumnName="IdTarea" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdPrioridad" ColumnName="IdPrioridad" />
+                <ScalarProperty Name="PrioridadDescripcion" ColumnName="PrioridadDescripcion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+                <ScalarProperty Name="EstadoDescripcion" ColumnName="EstadoDescripcion" />
+                <ScalarProperty Name="FechaLimite" ColumnName="FechaLimite" />
+                <ScalarProperty Name="PorcentajeProgreso" ColumnName="PorcentajeProgreso" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="TareaGetAllVIewSqlSP" FunctionName="GestorDeTareasModel.Store.TareaGetAllVIewSqlSP">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestorDeTareasModel.TareaGetAllVIewSqlSP_Result">
+                <ScalarProperty Name="IdTarea" ColumnName="IdTarea" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdPrioridad" ColumnName="IdPrioridad" />
+                <ScalarProperty Name="PrioridadDescripcion" ColumnName="PrioridadDescripcion" />
+                <ScalarProperty Name="IdEstado" ColumnName="IdEstado" />
+                <ScalarProperty Name="EstadoDescripcion" ColumnName="EstadoDescripcion" />
+                <ScalarProperty Name="FechaLimite" ColumnName="FechaLimite" />
+                <ScalarProperty Name="PorcentajeProgreso" ColumnName="PorcentajeProgreso" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
